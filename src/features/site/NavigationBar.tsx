@@ -1,82 +1,84 @@
-import { useEffect, useRef, useState } from "react";
-import { throttle } from "es-toolkit";
-import { isTwoElementsIntersecting } from "./intersection";
+import { useEffect, useState } from "react";
+import { ColorSwitch } from "@carbon/icons-react";
 import SiteLogo from "./SiteLogo";
 import SearchEntry from "@/features/search/SearchEntry";
 import clsx from "clsx";
-import type { NavigationItem } from "types";
 import config from "config";
 
-const menuItem = config.nav.items;
+const navLinkClass = "site-nav-link flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md hover:bg-surface transition-colors duration-feedback";
 
-const NavigationBar = ({ items }: { items: NavigationItem[] }) => {
-  const [isIntersecting, setIsIntersecting] = useState(false);
-  const headerRef = useRef<HTMLHeadElement>(null);
+export default function NavigationBar({ pathname }: { pathname: string }) {
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const currentPath = pathname.replace(/\/$/, "") || "/";
 
   useEffect(() => {
-    const onScroll = () => {
-      const main = document.querySelector("main");
-      const header = headerRef.current;
-      if (!header || !main) return;
-
-      setIsIntersecting(isTwoElementsIntersecting(header, main));
-    };
-
-    const throttledScroll = throttle(onScroll, 100);
-
-    window.addEventListener("scroll", throttledScroll);
-
-    onScroll();
-
-    return () => window.removeEventListener("scroll", throttledScroll);
+    const updateScrolled = () => setHasScrolled(window.scrollY > 0);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
   }, []);
 
   return (
-    <>
-      <nav
-        ref={headerRef}
-        className={clsx(
-          "px-4 md:px-8 py-2.5 mt-2.5 md:mb-4 transition-colors duration-emphasis",
-          isIntersecting
-            ? "bg-surface" : "bg-page",
-        )}
-      >
-        <div className="flex justify-between mx-auto max-w-screen-lg">
-          <a href="/" aria-label="Home" className="min-w-11 min-h-11 flex items-center">
-            <SiteLogo />
-          </a>
+    <nav
+      aria-label="Main navigation"
+      className={clsx(
+        "site-nav border-b bg-page px-4 py-2.5 transition-colors duration-feedback max-[359px]:px-1 md:px-8",
+        hasScrolled ? "border-border" : "border-transparent",
+      )}
+    >
+      <div className="mx-auto flex max-w-screen-lg items-center justify-between">
+        <a
+          href="/"
+          aria-label="Home"
+          aria-current={currentPath === "/" ? "page" : undefined}
+          className={navLinkClass}
+        >
+          <SiteLogo />
+        </a>
 
-          <div className="right flex items-center gap-0 sm:gap-2 md:gap-4 text-sm sm:text-base">
-            {items.map((menu) => {
-              const Icon = menu.icon;
-              return (
-                <a
-                  key={menu.link}
-                  href={menu.link}
-                  title={menu.name}
-                  aria-label={menu.name}
-                  className="min-w-11 min-h-11 px-1 flex items-center justify-center shrink-0 rounded-md"
-                >
-                  <span className={clsx(menu.forceMinimal && Icon ? "hidden" : menu.autoMinimal && Icon ? "hidden md:block" : "block")}>
-                    {menu.name}
+        <div className="flex flex-wrap items-center justify-end gap-0 text-sm max-[359px]:text-xs sm:gap-2 sm:text-base md:gap-4">
+          {config.nav.items.map((menu) => {
+            const Icon = menu.icon;
+            const isCurrentPage = currentPath === menu.link;
+            const isCurrentSection = currentPath.startsWith(menu.link + "/");
+
+            return (
+              <a
+                key={menu.link}
+                href={menu.link}
+                title={menu.name}
+                aria-label={menu.name}
+                aria-current={isCurrentPage ? "page" : isCurrentSection ? "location" : undefined}
+                className={clsx(navLinkClass, "px-1 max-[359px]:px-0")}
+              >
+                <span className={clsx(menu.forceMinimal && Icon ? "hidden" : menu.autoMinimal && Icon ? "hidden md:block" : "block")}>
+                  {menu.name}
+                </span>
+                {Icon && (
+                  <span className={clsx(menu.forceMinimal ? "block" : menu.autoMinimal ? "block md:hidden" : "hidden")} aria-hidden="true">
+                    <Icon size={16} />
                   </span>
-                  {Icon && (
-                    <span className={clsx(menu.forceMinimal ? "block" : menu.autoMinimal ? "block md:hidden" : "hidden")}>
-                      <Icon size={16} />
-                    </span>
-                  )}
-                </a>
-              );
-            })}
+                )}
+              </a>
+            );
+          })}
 
-            <SearchEntry />
+          <SearchEntry />
+          <div className="relative grid size-11 shrink-0 place-items-center rounded-md text-secondary hover:bg-surface transition-colors duration-feedback">
+            <ColorSwitch size={18} aria-hidden="true" className="pointer-events-none" />
+            <select
+              id="site-theme"
+              aria-label="Theme"
+              title="Theme"
+              className="absolute inset-0 size-full cursor-pointer appearance-none rounded-md bg-transparent text-transparent [&_option]:bg-page [&_option]:text-content"
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
           </div>
         </div>
-      </nav>
-
-    </>
+      </div>
+    </nav>
   );
-};
-
-const NavigationBarWithProps = () => <NavigationBar items={menuItem} />;
-export default NavigationBarWithProps;
+}
