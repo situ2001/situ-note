@@ -257,7 +257,7 @@ article.reading .reading-code-block > pre {
 }
 
 .reading-control {
-  @apply font-sans rounded border border-border bg-surface px-2 py-1 text-xs text-muted;
+  @apply font-sans rounded border border-border bg-surface px-2 py-1 text-xs text-secondary;
   cursor: pointer;
   letter-spacing: normal;
 }

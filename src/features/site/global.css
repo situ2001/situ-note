@@ -117,8 +117,7 @@ code {
   @apply text-sm;
 }
 
-/* Only explicitly opted-in images are dimmed; zoom always shows original colors. */
-html.dark img[data-dim-in-dark]:not(.medium-zoom-image--opened) {
+html.dark img[data-dim-in-dark] {
   filter: brightness(0.85);
 }
 
