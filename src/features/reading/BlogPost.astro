@@ -14,7 +14,7 @@ import "@/features/reading/blog-post.css";
 
 import { blog } from "@/features/blog/blog";
 import type { MarkdownHeading } from "astro";
-import MediumZoom from "@/features/reading/MediumZoom";
+import ArticleImageViewer from "@/features/reading/ArticleImageViewer";
 import type { CoverImage } from "@/features/blog/coverImage";
 
 type Props = CollectionEntry<"blog">["data"] & { headings: MarkdownHeading[]; cover?: CoverImage; oembed: string };
@@ -30,7 +30,6 @@ const { title, description, date, updatedDate, categories, headings, cover, oemb
   searchable
   paper
 >
-  <MediumZoom selectors={["article.reading img:not(a img)"]} client:only />
   <div class="max-w-measure mx-auto">
     <div class="font-serif mb-4">
       <h1 class="text-3xl mb-1">{title}</h1>
@@ -61,7 +60,7 @@ const { title, description, date, updatedDate, categories, headings, cover, oemb
       </div>
     </div>
     <hr />
-    <article class="reading min-w-0" data-pagefind-body>
+    <article id="post-content" class="reading min-w-0" data-pagefind-body>
       {
         cover && (
           <figure class="article-hero">
@@ -74,4 +73,5 @@ const { title, description, date, updatedDate, categories, headings, cover, oemb
       <slot />
     </article>
   </div>
+  <ArticleImageViewer articleId="post-content" client:only="react" />
 </BaseLayout>
