@@ -7,6 +7,7 @@ import type { CoverImage } from "@/features/blog/coverImage";
 export interface Props {
   title: string;
   description: string;
+  lang: string;
   image?: CoverImage;
   oembed?: string;
   article?: {
@@ -16,7 +17,7 @@ export interface Props {
   };
 }
 
-const { title, description, image, article, oembed } = Astro.props;
+const { title, description, lang, image, article, oembed } = Astro.props;
 const pageTitle = title === config.title ? title : `${title} - ${config.title}`;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -29,7 +30,7 @@ const structuredData = {
   name: title,
   headline: article ? title : undefined,
   description,
-  inLanguage: "zh",
+  inLanguage: lang,
   image: imageURL?.href,
   ...(article && {
     mainEntityOfPage: canonicalURL.href,

@@ -273,6 +273,14 @@ article.reading .reading-heading-link {
   margin-block: 1.5rem;
 }
 
+.reading-code-tools {
+  display: flex;
+}
+
+.reading-control:disabled {
+  visibility: hidden;
+}
+
 article.reading .reading-code-block > pre {
   width: 100%;
   min-width: 0;

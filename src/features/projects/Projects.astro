@@ -18,7 +18,7 @@ const sections = [
   {sections.map(({ title, projects }) => projects?.length ? (
     <section>
       <h2 class="heading-with-underline mb-3">{title}</h2>
-      <ul class="grid gap-4 md:grid-cols-2">
+      <ul role="list" class="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
           <li>
             <ProjectCard

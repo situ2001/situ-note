@@ -20,6 +20,7 @@ cover: $body/figure[has-class("article-hero")]
 @split_parent: $body//p/figure
 
 # Shiki already puts data-language on pre; preserve its whitespace in IV.
+@remove: $body//div[has-class("reading-code-tools")]
 @pre: $body//pre
 
 # TODO: Preserve rendered math in IV, then remove the LaTeX conversion and notice.

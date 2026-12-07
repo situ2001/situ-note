@@ -4,7 +4,7 @@ function addHeadingLinks(headings: HTMLElement[]) {
     link.className = "reading-heading-link";
     link.href = `#${encodeURIComponent(heading.id)}`;
     link.textContent = "#";
-    link.setAttribute("aria-label", "Link to this section");
+    link.setAttribute("aria-label", `Link to ${heading.textContent!.trim()}`);
     heading.append(link);
   }
 }
@@ -42,34 +42,32 @@ function observeContents(page: HTMLElement, headings: HTMLElement[], signal: Abo
     active = heading;
   };
 
-  const observer = new IntersectionObserver(update, {
+  let frame: number | undefined;
+  const scheduleUpdate = () => {
+    if (frame !== undefined) return;
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
+      update();
+    });
+  };
+  const observer = new IntersectionObserver(scheduleUpdate, {
     rootMargin: `-${readingLine}px 0px 0px`,
     threshold: [0, 1],
   });
   for (const heading of tocHeadings) observer.observe(heading);
-  // A scroll jump can skip a heading without crossing an observer threshold.
-  document.addEventListener("scrollend", update, { signal });
-  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  document.addEventListener("scroll", scheduleUpdate, { passive: true, signal });
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    if (frame !== undefined) cancelAnimationFrame(frame);
+  }, { once: true });
   update();
 }
 
-function addCopyButtons(article: HTMLElement, signal: AbortSignal) {
-  for (const code of article.querySelectorAll<HTMLElement>("pre > code")) {
-    const pre = code.parentElement!;
-    const wrapper = document.createElement("div");
-    wrapper.className = "reading-code-block";
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "reading-control";
-    button.textContent = "Copy";
-
-    const status = document.createElement("span");
-    status.className = "sr-only";
-    status.setAttribute("role", "status");
-
-    pre.before(wrapper);
-    wrapper.append(button, status, pre);
+function enableCopyButtons(article: HTMLElement, signal: AbortSignal) {
+  for (const block of article.querySelectorAll(".reading-code-block")) {
+    const code = block.querySelector("pre > code")!;
+    const button = block.querySelector("button")!;
+    const status = block.querySelector('[role="status"]')!;
 
     let resetFeedback: number;
     button.addEventListener("click", async () => {
@@ -91,6 +89,7 @@ function addCopyButtons(article: HTMLElement, signal: AbortSignal) {
       }, 1800);
     }, { signal });
     signal.addEventListener("abort", () => window.clearTimeout(resetFeedback), { once: true });
+    button.disabled = false;
   }
 }
 
@@ -107,7 +106,7 @@ document.addEventListener("astro:page-load", () => {
     ':is(h2, h3)[id]:not([id=""], [data-footnotes] *)',
   )];
   addHeadingLinks(headings);
-  addCopyButtons(article, signal);
+  enableCopyButtons(article, signal);
   observeContents(page, headings, signal);
 });
 

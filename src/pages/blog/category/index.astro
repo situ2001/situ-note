@@ -11,7 +11,7 @@ const categories = blog.categoryPaths();
     <a href="/blog" class="text-secondary underline underline-offset-4 hover:text-content">All posts</a>
   </p>
   <h1 class="heading-with-underline mb-6 text-3xl font-medium">Categories</h1>
-  <ul class="border-l border-border pl-4 md:pl-8">
+  <ul role="list" class="border-l border-border pl-4 md:pl-8">
     {categories.map(({ props: { category, posts } }) => (
       <li>
         <a

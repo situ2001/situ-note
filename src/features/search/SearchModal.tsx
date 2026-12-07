@@ -28,7 +28,8 @@ export default function SearchModal({ onClose, triggerRef }: SearchModalProps) {
   const hasMore = results.length > visibleCount;
 
   const handleResultKeys = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.nativeEvent.isComposing || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    if (event.nativeEvent.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const links = resultsRef.current?.querySelectorAll("a");
     if (!links?.length) return;
 
@@ -157,7 +158,7 @@ export default function SearchModal({ onClose, triggerRef }: SearchModalProps) {
                         className={clsx(
                           "flex flex-col gap-1",
                           "px-3 py-2.5 rounded-lg",
-                          "hover:bg-surface focus:bg-surface-strong focus-visible:outline-offset-[-2px]!",
+                          "hover:bg-surface focus:bg-surface focus-visible:outline-offset-[-2px]!",
                           "transition-colors duration-feedback",
                         )}
                       >
@@ -166,7 +167,7 @@ export default function SearchModal({ onClose, triggerRef }: SearchModalProps) {
                         </span>
                         {result.excerpt && (
                           <span
-                            className="text-xs text-muted line-clamp-2 [&_mark]:bg-highlight [&_mark]:text-content"
+                            className="text-xs text-secondary line-clamp-2 [&_mark]:bg-highlight [&_mark]:text-content dark:[&_mark]:bg-content dark:[&_mark]:text-page"
                             dangerouslySetInnerHTML={{ __html: result.excerpt }}
                           />
                         )}
@@ -200,10 +201,10 @@ export default function SearchModal({ onClose, triggerRef }: SearchModalProps) {
               "flex flex-wrap items-center justify-between gap-x-3 gap-y-1",
               "px-4 py-2",
               "border-t border-border",
-              "text-xs text-muted",
+              "text-xs text-secondary",
             )}
           >
-            <div className="flex flex-wrap gap-x-3 gap-y-1 [&_kbd]:rounded [&_kbd]:bg-surface-strong [&_kbd]:px-1 [&_kbd]:py-0.5 [&_kbd]:font-mono [&_kbd]:text-[11px]">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 [&_kbd]:rounded [&_kbd]:bg-surface [&_kbd]:px-1 [&_kbd]:py-0.5 [&_kbd]:font-mono [&_kbd]:text-[11px]">
               <span id={keyboardHintId}>
                 <kbd>↑</kbd> <kbd>↓</kbd> to select, <kbd>Enter</kbd> to open
               </span>

@@ -187,10 +187,12 @@ body.paper .site-nav {
 }
 
 .site-nav-link[aria-current] {
-  background-image: linear-gradient(var(--color-highlight), var(--color-highlight));
+  background-image:
+    linear-gradient(var(--color-secondary), var(--color-secondary)),
+    linear-gradient(var(--color-highlight), var(--color-highlight));
   background-repeat: no-repeat;
   background-position: center calc(100% - 0.375rem);
-  background-size: 1.25rem 0.1875rem;
+  background-size: 0.75rem 1px, 1.25rem 0.1875rem;
 }
 
 :root.dark {

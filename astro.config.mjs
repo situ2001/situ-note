@@ -7,6 +7,7 @@ import { unified } from "@astrojs/markdown-remark";
 import remarkMath from "remark-math";
 import externalLinks from "./src/features/reading/rehype-external-links.mjs";
 import imageCaptions from "./src/features/reading/rehype-image-captions.mjs";
+import codeCopy from "./src/features/reading/rehype-code-copy.mjs";
 import rehypeKatex from "rehype-katex";
 import pagefind from "astro-pagefind";
 
@@ -46,7 +47,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex, [externalLinks, { site: "https://situ2001.com" }], imageCaptions],
+      rehypePlugins: [rehypeKatex, [externalLinks, { site: "https://situ2001.com" }], imageCaptions, codeCopy],
     }),
     // TODO just copy from official doc, using blog-post.css now
     shikiConfig: {
