@@ -20,7 +20,7 @@ The site’s identity is warm paper, soft ink, misty pink marker accents, and ge
 | Keyboard focus | `focus` | Shared visible outline |
 | Motion | `duration-feedback`, `duration-emphasis` | 200ms feedback, 300ms marker/logo motion; explicit `@utility` mappings |
 
-`paper` and `ink` retain the original light identity colors. Theme-aware roles map to them in light mode and to zinc/blue-washed surfaces in dark mode. `.dark` on the document is the effective theme selector for both tokens and Tailwind variants. The navigation theme control defaults to System and follows OS changes in that mode. Choosing Light or Dark saves the override in local storage. Choosing System clears it. The chosen theme applies before first paint and after Astro route swaps.
+`paper` and `ink` retain the original light identity colors. Theme-aware roles map to them in light mode and to zinc/blue-washed surfaces in dark mode. `.dark` on the document is the effective theme selector for both tokens and Tailwind variants. It follows system preference on initial load, OS changes, and Astro route swaps. There is no stored manual override.
 
 Reading uses `text-prose`, its 1.9 line height, `tracking-prose`, and `max-w-measure` (38 CJK characters). Keep UI typography distinct. Component-specific corner sizes and spacing remain appropriate to their layouts.
 

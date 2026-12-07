@@ -224,11 +224,30 @@ article.reading img { height: auto; max-width: 100%; }
   outline-offset: 4px;
 }
 
+.reading-toc-indicator {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 2px;
+  background-color: var(--color-highlight);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, height;
+}
+
+.reading-toc-indicator[data-ready] {
+  transition:
+    transform var(--duration-emphasis) cubic-bezier(0.22, 1, 0.36, 1),
+    height var(--duration-emphasis) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--duration-feedback) ease;
+}
+
 .reading-toc-link {
   display: block;
   padding: 0.25rem 0.5rem;
-  border-inline-start: 2px solid transparent;
+  padding-inline-start: calc(0.5rem + 2px);
   overflow-wrap: anywhere;
+  transition: color var(--duration-feedback) ease;
 }
 
 .reading-toc-link:hover {
@@ -242,7 +261,6 @@ article.reading img { height: auto; max-width: 100%; }
 }
 
 .reading-toc-link[aria-current] {
-  border-color: var(--color-highlight);
   color: var(--color-content);
   font-weight: 500;
 }

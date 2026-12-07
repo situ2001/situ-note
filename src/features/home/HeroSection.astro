@@ -33,6 +33,20 @@ const { contacts: links, description } = config.hero;
     ) : null
   }
 </div>
-<div class="flex flex-wrap gap-1 py-1.5">
-  {links.map((link) => <IconLink {...link} hideText size="lg" />)}
+<div>
+  <div class="flex gap-4 flex-row py-1.5">
+    {
+      links.map((link) => (
+        <div>
+          <IconLink
+            icon={link.icon}
+            link={link.link}
+            name={link.name}
+            hideText={true}
+            size="lg"
+          />
+        </div>
+      ))
+    }
+  </div>
 </div>

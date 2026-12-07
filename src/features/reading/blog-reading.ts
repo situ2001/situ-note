@@ -21,6 +21,46 @@ function observeContents(page: HTMLElement, headings: HTMLElement[], signal: Abo
   const tocHeadings = headings.filter((heading) => linksBySlug.has(heading.id));
   if (tocHeadings.length === 0) return;
 
+  const tocLists = [...page.querySelectorAll<HTMLElement>("[data-toc-list]")];
+  const readyFrames = new WeakMap<HTMLElement, number>();
+
+  const syncIndicators = (slug: string | undefined) => {
+    for (const list of tocLists) {
+      const indicator = list.querySelector<HTMLElement>("[data-toc-indicator]");
+      if (!indicator) continue;
+
+      const activeLink = slug
+        ? list.querySelector<HTMLAnchorElement>(`[data-toc-heading="${CSS.escape(slug)}"]`)
+        : null;
+      const height = activeLink?.offsetHeight ?? 0;
+
+      if (!activeLink || height === 0) {
+        const pendingFrame = readyFrames.get(indicator);
+        if (pendingFrame !== undefined) {
+          cancelAnimationFrame(pendingFrame);
+          readyFrames.delete(indicator);
+        }
+        indicator.style.opacity = "0";
+        indicator.removeAttribute("data-ready");
+        continue;
+      }
+
+      indicator.style.transform = `translateY(${activeLink.offsetTop}px)`;
+      indicator.style.height = `${height}px`;
+      indicator.style.opacity = "1";
+
+      if (!indicator.hasAttribute("data-ready") && !readyFrames.has(indicator)) {
+        const readyFrame = requestAnimationFrame(() => {
+          readyFrames.delete(indicator);
+          if (!signal.aborted && indicator.style.opacity === "1") {
+            indicator.setAttribute("data-ready", "");
+          }
+        });
+        readyFrames.set(indicator, readyFrame);
+      }
+    }
+  };
+
   // Match fragment navigation's offset below the sticky site header.
   const readingLine = parseFloat(getComputedStyle(tocHeadings[0]).scrollMarginTop) + 1;
   let active: HTMLElement | undefined;
@@ -40,6 +80,7 @@ function observeContents(page: HTMLElement, headings: HTMLElement[], signal: Abo
       for (const link of linksBySlug.get(heading.id)!) link.setAttribute("aria-current", "location");
     }
     active = heading;
+    syncIndicators(active?.id);
   };
 
   let frame: number | undefined;
@@ -55,10 +96,18 @@ function observeContents(page: HTMLElement, headings: HTMLElement[], signal: Abo
     threshold: [0, 1],
   });
   for (const heading of tocHeadings) observer.observe(heading);
+  const resizeObserver = new ResizeObserver(() => syncIndicators(active?.id));
+  for (const list of tocLists) resizeObserver.observe(list);
   document.addEventListener("scroll", scheduleUpdate, { passive: true, signal });
   signal.addEventListener("abort", () => {
     observer.disconnect();
+    resizeObserver.disconnect();
     if (frame !== undefined) cancelAnimationFrame(frame);
+    for (const list of tocLists) {
+      const indicator = list.querySelector<HTMLElement>("[data-toc-indicator]");
+      const pendingFrame = indicator ? readyFrames.get(indicator) : undefined;
+      if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame);
+    }
   }, { once: true });
   update();
 }

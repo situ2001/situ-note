@@ -39,7 +39,7 @@ export default function IconLink(
   return (
     <a
       className={clsx(
-        "flex min-h-11 min-w-11 max-w-fit items-center justify-center gap-1 transition-transform duration-feedback hover:scale-110 active:scale-95",
+        "flex max-w-fit items-center gap-1 transition-transform duration-feedback hover:scale-110 active:scale-95",
         !hideText && underline['slide-in']
       )}
       aria-label={name}
