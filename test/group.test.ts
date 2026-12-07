@@ -40,3 +40,17 @@ test("archive groups a UTC December 31 publication under January 1 in UTC+8", ()
     else process.env.TZ = previousTimezone;
   }
 });
+
+test("post navigation follows publication order across archive years", () => {
+  const [newest, oldest] = posts;
+  const middle = {
+    ...oldest,
+    id: "middle",
+    data: { ...oldest.data, date: new Date("2024-12-31T15:00:00Z"), updatedDate: new Date("2026-01-01") },
+  };
+  const blog = createBlogCatalog([oldest, newest, middle]);
+
+  expect(blog.adjacentPosts(middle.id)).toEqual({ previous: oldest, next: newest });
+  expect(blog.adjacentPosts(newest.id)).toEqual({ previous: middle, next: undefined });
+  expect(blog.adjacentPosts(oldest.id)).toEqual({ previous: undefined, next: middle });
+});
