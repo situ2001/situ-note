@@ -97,13 +97,23 @@ article.reading figcaption {
   overflow-wrap: anywhere;
 }
 
-.medium-zoom-overlay {
-  background-color: var(--color-page) !important;
+article.reading img[data-article-image-preview] {
+  cursor: zoom-in;
 }
 
-.medium-zoom-overlay,
-.medium-zoom-image--opened {
-  z-index: 999;
+article.reading img[data-article-image-preview]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.image-previewer {
+  --image-previewer-backdrop: var(--color-page);
+  --image-previewer-surface: var(--color-panel);
+  --image-previewer-foreground: var(--color-content);
+  --image-previewer-control: var(--color-secondary);
+  --image-previewer-hover: var(--color-surface-strong);
+  --image-previewer-border: var(--color-border);
+  --image-previewer-focus: var(--color-focus);
 }
 
 /* ------------------------------------------------------------------ */
