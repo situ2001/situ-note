@@ -1,0 +1,25 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const hasSections = headings.some(({ depth }) => depth === 2);
+---
+
+<nav aria-label="Table of contents">
+  <div class="relative" data-toc-list>
+    <span class="reading-toc-indicator" aria-hidden="true" data-toc-indicator></span>
+    <ul class="space-y-1">
+      {headings.map(({ depth, slug, text }) => (
+        <li class:list={[{ "pl-4": hasSections && depth === 3 }]}>
+          <a class="reading-toc-link" href={`#${encodeURIComponent(slug)}`} data-toc-heading={slug}>
+            {text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

@@ -1,4 +1,3 @@
-import React from "react";
 import FormattedDate from "@/features/blog/FormattedDate";
 import clsx from "clsx";
 
@@ -19,7 +18,7 @@ export function BlogListItem({
       title={title}
       className={
         clsx(
-          "flex w-full flex-col md:flex-row justify-between",
+          "flex w-full flex-col items-baseline justify-between gap-0.5 md:flex-row md:gap-4",
           "rounded-lg py-2.5",
           "transition-all active:scale-[0.995]",
           "group",
@@ -33,7 +32,7 @@ export function BlogListItem({
         </span>
       </div>
 
-      <span className="text-sm text-muted">
+      <span className="shrink-0 text-sm tabular-nums text-muted">
         <FormattedDate date={date} />
       </span>
     </a>

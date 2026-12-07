@@ -11,9 +11,11 @@ const recentFivePosts = blog.recent(5);
 <h2 class="heading-with-underline mb-4 mt-4">Recent Blogs</h2>
 <ul>
   {
-    recentFivePosts.map((post) => {
-      return <BlogListItem id={post.id} title={post.data.title} date={post.data.date.toISOString()} />;
-    })
+    recentFivePosts.map((post) => (
+      <li>
+        <BlogListItem id={post.id} title={post.data.title} date={post.data.date.toISOString()} />
+      </li>
+    ))
   }
 </ul>
 <div class="mt-2.5">

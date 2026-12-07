@@ -15,6 +15,7 @@ The site’s identity is warm paper, soft ink, misty pink marker accents, and ge
 | Surfaces | `surface`, `surface-strong` | Quotes/code/hover backgrounds; controls and keyboard chips |
 | Overlay | `panel`, `backdrop` | Search popup and scrim |
 | Rules | `border`, `border-strong`, `quote-rule` | Dividers, emphasized control borders, quotation accents |
+| Code | `code-border`, `inline-code` | Block borders and inline code backgrounds |
 | Emphasis | `highlight` | Marker backgrounds; not a primary text color |
 | Keyboard focus | `focus` | Shared visible outline |
 | Motion | `duration-feedback`, `duration-emphasis` | 200ms feedback, 300ms marker/logo motion; explicit `@utility` mappings |
@@ -25,11 +26,12 @@ Reading uses `text-prose`, its 1.9 line height, `tracking-prose`, and `max-w-mea
 
 ## Patterns
 
-- **Reading:** blog posts, Insights articles, and changelog share serif prose, narrow measure, underlined links, warm code/table/quote surfaces; start alignment on narrow screens.
+- **Reading:** blog posts, Insights articles, and changelog share serif prose, narrow measure, underlined links, and themed code, table, and quote surfaces. Prose uses start alignment on narrow screens. Blog posts add a sticky contents rail on wide screens and an inline disclosure on smaller screens, with section links, code copying, and adjacent post links.
+- **Image gallery:** readers can browse, enlarge, and copy blog post images in a full-screen gallery. In dark mode, `data-dim-in-dark` dims opted-in images in the page. The gallery shows their original colors.
 - **Metadata:** use `text-muted` consistently across archive rows, article dates/categories, introductions, placeholders, and footer.
 - **Markers:** section headings, project titles, and friend titles share the highlight color while retaining their own marker geometry.
 - **Cards:** friends have resting borders; projects reveal borders on hover. Both share page/surface and border roles.
-- **Search:** Base UI Dialog owns modal focus, dismissal, and scroll locking. SearchSession retains Pagefind queries/results and pagination. The panel uses shared tokens, fills the mobile viewport, and scrolls its result region. Index initialization failures have an explicit message.
+- **Search:** Base UI Dialog owns modal focus, dismissal, and scroll locking. SearchSession retains Pagefind queries/results and pagination. The panel uses shared tokens, fills the mobile viewport, and scrolls its result region. Index initialization failures have an explicit message. The search shortcut is inactive while the image gallery is open.
 - **Focus and motion:** global focus styling applies on every page; reduced-motion preference removes CSS animations and transitions.
 
 `/colors` remains an experimental color page, with additional shared-role previews. Swatch edits are temporary and resettable; they do not save design changes.

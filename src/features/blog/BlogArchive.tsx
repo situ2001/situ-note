@@ -1,8 +1,9 @@
-import { BlogListItem, type BlogListItemProps } from "./BlogListItem";
+import type { Post } from "./blog";
+import { BlogListItem } from "./BlogListItem";
 
 export interface ArchiveYear {
   year: number;
-  posts: BlogListItemProps[];
+  posts: Post[];
 }
 
 export default function BlogArchive({ years }: { years: ArchiveYear[] }) {
@@ -16,7 +17,11 @@ export default function BlogArchive({ years }: { years: ArchiveYear[] }) {
             </span>
           </div>
           <ul className="flex-1 min-w-0 border-l border-border pl-4 md:pl-8">
-            {posts.map((post) => <BlogListItem {...post} key={post.id} />)}
+            {posts.map((post) => (
+              <li key={post.id}>
+                <BlogListItem id={post.id} title={post.data.title} date={post.data.date.toISOString()} />
+              </li>
+            ))}
           </ul>
         </section>
       ))}

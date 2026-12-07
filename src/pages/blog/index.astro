@@ -3,17 +3,13 @@ import BaseLayout from "@/features/site/BaseLayout.astro";
 import { blog } from "@/features/blog/blog";
 import BlogArchive from "@/features/blog/BlogArchive";
 
-const years = blog.archiveByYear().map(({ year, posts }) => ({
-  year,
-  posts: posts.map((post) => ({
-    id: post.id,
-    title: post.data.title,
-    date: post.data.date.toISOString(),
-  })),
-}));
+const years = blog.archiveByYear();
 ---
 
-<BaseLayout title="Blogs" description="Blog" fullWidth>
-  <h1 class="heading-with-underline text-3xl font-medium mb-6">Blog</h1>
+<BaseLayout title="Blogs" description="Blog">
+  <div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+    <h1 class="heading-with-underline text-3xl font-medium">Blog</h1>
+    <a class="text-sm text-secondary underline underline-offset-4 hover:text-content" href="/blog/category">Browse categories</a>
+  </div>
   <BlogArchive years={years} />
 </BaseLayout>

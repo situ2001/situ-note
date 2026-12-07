@@ -1,0 +1,17 @@
+---
+import BaseLayout from "@/features/site/BaseLayout.astro";
+---
+
+<BaseLayout title="404 · Page not found" description="The requested page could not be found" lang="en">
+  <h1 class="heading-with-underline mb-6 text-3xl font-medium">Page not found</h1>
+  <div class="flex flex-wrap gap-4">
+    <a href="/" class="underline underline-offset-4">Home</a>
+    <a href="/blog" class="underline underline-offset-4">Blog</a>
+  </div>
+  <p class="mt-4 text-sm text-secondary">
+    Use Search in the navigation or press
+    <kbd class="rounded bg-surface-strong px-1 py-0.5 font-mono text-xs">⌘K</kbd> /
+    <kbd class="rounded bg-surface-strong px-1 py-0.5 font-mono text-xs">Ctrl+K</kbd>
+    to find an article.
+  </p>
+</BaseLayout>

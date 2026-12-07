@@ -1,5 +1,5 @@
 ---
-import LinkButton from "./IconLink";
+import IconLink from "./IconLink";
 import config from "config";
 
 const { contacts: links, description } = config.hero;
@@ -38,7 +38,7 @@ const { contacts: links, description } = config.hero;
     {
       links.map((link) => (
         <div>
-          <LinkButton
+          <IconLink
             icon={link.icon}
             link={link.link}
             name={link.name}

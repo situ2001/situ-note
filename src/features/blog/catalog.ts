@@ -29,6 +29,14 @@ export function createBlogCatalog(posts: Post[]) {
       return sortedPosts().slice(0, count);
     },
 
+    adjacentPosts(id: string): { previous?: Post; next?: Post } {
+      const ordered = sortedPosts();
+      const index = ordered.findIndex((post) => post.id === id);
+      if (index === -1) throw new Error(`Unknown blog post: ${id}`);
+
+      return { previous: ordered[index + 1], next: ordered[index - 1] };
+    },
+
     archiveByYear(): { year: number; posts: Post[] }[] {
       const years = groupBy(sortedPosts(), (post) => publicationYear(post.data.date));
       return Object.keys(years)

@@ -1,38 +1,28 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from "react";
 
 const useScrollIdle = (idleDelay = 200, scrollThreshold = 100) => {
   const [isIdle, setIsIdle] = useState(true);
-  let idleTimeout: NodeJS.Timeout;
-  let lastScrollY = useRef(0);
-
-  const handleScroll = () => {
-    const scrollY = window.scrollY;
-    const scrollDistance = Math.abs(scrollY - lastScrollY.current);
-
-    if (scrollDistance > scrollThreshold) {
-      setIsIdle(false);
-      lastScrollY.current = scrollY; // Update lastScrollY to current position
-
-      if (idleTimeout) {
-        clearTimeout(idleTimeout);
-      }
-
-      idleTimeout = setTimeout(() => {
-        setIsIdle(true);
-      }, idleDelay);
-    }
-  };
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
+    let idleTimeout: ReturnType<typeof setTimeout> | undefined;
+    let lastScrollY = window.scrollY;
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (idleTimeout) {
-        clearTimeout(idleTimeout);
-      }
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      if (Math.abs(scrollY - lastScrollY) <= scrollThreshold) return;
+
+      setIsIdle(false);
+      lastScrollY = scrollY;
+      clearTimeout(idleTimeout);
+      idleTimeout = setTimeout(() => setIsIdle(true), idleDelay);
     };
-  }, []); // Dependency array is empty to run only on mount/unmount
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(idleTimeout);
+    };
+  }, [idleDelay, scrollThreshold]);
 
   return isIdle;
 };

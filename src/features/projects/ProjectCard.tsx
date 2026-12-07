@@ -65,7 +65,7 @@ const ProjectCard = ({ title, description, link, icon }: CardProps) => {
         </div>
 
         <div className="relative flex h-full flex-col">
-          <h3 className="relative isolate w-fit min-w-0 leading-snug after:pointer-events-none after:absolute after:-z-10 after:bottom-0 after:left-0 after:h-2 after:w-full after:origin-left after:scale-x-0 after:bg-highlight after:transition-transform after:duration-emphasis after:ease-out group-hover:after:scale-x-100">
+          <h3 className="w-fit min-w-0 leading-snug bg-no-repeat transition-[background-size] duration-emphasis ease-out [background-image:linear-gradient(var(--color-highlight),var(--color-highlight))] [background-position:left_bottom] [background-size:0%_0.5rem] group-hover:[background-size:100%_0.5rem]">
             {title}
           </h3>
           <p className="mt-1 text-secondary text-sm transition ease-in-out duration-feedback opacity-70 group-hover:opacity-90">

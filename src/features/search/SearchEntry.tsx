@@ -11,9 +11,10 @@ export default function SearchEntry() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !event.isComposing) {
+        if (document.querySelector(".image-previewer")) return;
         event.preventDefault();
-        setIsOpen(true);
+        if (!event.repeat) setIsOpen((open) => !open);
       }
     };
     document.addEventListener("keydown", handleKeyDown);
@@ -30,7 +31,8 @@ export default function SearchEntry() {
           "transition-colors duration-feedback",
         )}
         aria-label="Search"
-        title="Search (⌘K)"
+        aria-keyshortcuts="Meta+K Control+K"
+        title="Toggle search (⌘K / Ctrl+K)"
       >
         <Search size={18} />
       </Dialog.Trigger>

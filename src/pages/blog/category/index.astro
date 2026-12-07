@@ -3,26 +3,27 @@ import { blog } from "@/features/blog/blog";
 
 import BaseLayout from "@/features/site/BaseLayout.astro";
 
-const categories = blog.categoryNames();
+const categories = blog.categoryPaths();
 ---
 
-<BaseLayout title="Category" description="The category page">
-  <div>
-    <ul>
-      {
-        categories.map((category) => {
-          return (
-            <span class="mr-4 inline-block">
-              <a
-                class="underline underline-offset-4"
-                href={`/blog/category/${category}`}
-              >
-                {category}
-              </a>
-            </span>
-          );
-        })
-      }
-    </ul>
-  </div>
+<BaseLayout title="Blog categories" description="Browse blog posts by category">
+  <p class="mb-3 text-sm">
+    <a href="/blog" class="text-secondary underline underline-offset-4 hover:text-content">All posts</a>
+  </p>
+  <h1 class="heading-with-underline mb-6 text-3xl font-medium">Categories</h1>
+  <ul role="list" class="border-l border-border pl-4 md:pl-8">
+    {categories.map(({ props: { category, posts } }) => (
+      <li>
+        <a
+          href={`/blog/category/${encodeURIComponent(category)}`}
+          class="group flex items-baseline justify-between gap-4 rounded-lg py-2.5"
+        >
+          <span class="underline-offset-4 group-hover:underline">{category}</span>
+          <span class="shrink-0 text-sm tabular-nums text-muted">
+            {posts.length} {posts.length === 1 ? "post" : "posts"}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </BaseLayout>

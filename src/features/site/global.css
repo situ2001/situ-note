@@ -67,6 +67,7 @@
 }
 
 :root {
+  color-scheme: light;
   --font-sans: "Noto Sans Variable", "Segoe UI", "Droid Sans", "Helvetica Neue";
   --font-cjk-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
   --font-serif: "Noto Serif Variable", "Georgia", "Times New Roman";
@@ -79,7 +80,6 @@ body {
   font-family: var(--font-sans), var(--font-cjk-sans), sans-serif;
   font-weight: 400;
   position: relative;
-  color-scheme: light;
 
   /* color transition for text */
   /* FIXME: Has performance issues on Safari */
@@ -117,7 +117,6 @@ code {
   @apply text-sm;
 }
 
-/* Only explicitly opted-in images are dimmed; zoom always shows original colors. */
 html.dark img[data-dim-in-dark] {
   filter: brightness(0.85);
 }
@@ -181,17 +180,17 @@ body.paper {
   color: var(--color-content);
 }
 
-body.paper header nav {
+body.paper .site-nav {
   background-color: var(--color-paper-scrim);
   -webkit-backdrop-filter: blur(var(--blur-paper));
   backdrop-filter: blur(var(--blur-paper));
 }
 
-/* The .dark class follows system preference and owns every theme role. */
 :root.dark {
+  color-scheme: dark;
   --color-page: #18181b;
   --color-content: #d4d4d8;
-  --color-secondary: #d4d4d8;
+  --color-secondary: #b8b8c0;
   --color-muted: #a1a1aa;
   --color-decoration: #52525b;
   --color-border-strong: #71717a;
@@ -204,11 +203,9 @@ body.paper header nav {
   --color-quote-rule: #3f3f46;
   --color-highlight: oklch(82.3% 0.12 346.018 / 0.5);
   --color-selection: oklch(0.828 0.111 230.318 / 0.45);
-  --color-code-border: transparent;
+  --color-code-border: rgb(212 212 216 / 16%);
   --color-inline-code: #24292e;
 }
-
-.dark body { color-scheme: dark; }
 
 /* Keep page stacking separate from portaled dialogs. */
 .site-root { isolation: isolate; }

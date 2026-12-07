@@ -7,6 +7,7 @@ import type { CoverImage } from "@/features/blog/coverImage";
 export interface Props {
   title: string;
   description: string;
+  lang: string;
   image?: CoverImage;
   oembed?: string;
   article?: {
@@ -16,7 +17,7 @@ export interface Props {
   };
 }
 
-const { title, description, image, article, oembed } = Astro.props;
+const { title, description, lang, image, article, oembed } = Astro.props;
 const pageTitle = title === config.title ? title : `${title} - ${config.title}`;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -29,7 +30,7 @@ const structuredData = {
   name: title,
   headline: article ? title : undefined,
   description,
-  inLanguage: "zh",
+  inLanguage: lang,
   image: imageURL?.href,
   ...(article && {
     mainEntityOfPage: canonicalURL.href,
@@ -48,6 +49,18 @@ const structuredJSON = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 <!-- Global -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>
+  document.documentElement.classList.toggle("dark", window.matchMedia("(prefers-color-scheme: dark)").matches);
+</script>
+<script>
+  const preference = window.matchMedia("(prefers-color-scheme: dark)");
+  const applyTheme = () => {
+    document.documentElement.classList.toggle("dark", preference.matches);
+  };
+  preference.addEventListener("change", applyTheme);
+  document.addEventListener("astro:after-swap", applyTheme);
+  applyTheme();
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <meta name="generator" content={Astro.generator} />
@@ -127,18 +140,5 @@ const structuredJSON = JSON.stringify(structuredData).replace(/</g, "\\u003c");
   gtag('config', 'G-JQ438Q8K4Z');
 </script>
 )}
-
-<script is:inline>
-  document.documentElement.classList.toggle("dark", window.matchMedia("(prefers-color-scheme: dark)").matches);
-</script>
-<script>
-  const preference = window.matchMedia("(prefers-color-scheme: dark)");
-  const applyTheme = () => {
-    document.documentElement.classList.toggle("dark", preference.matches);
-  };
-  preference.addEventListener("change", applyTheme);
-  document.addEventListener("astro:after-swap", applyTheme);
-  applyTheme();
-</script>
 
 <ClientRouter />

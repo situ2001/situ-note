@@ -12,13 +12,27 @@ import "katex/dist/katex.min.css";
 // CSS for the blog post
 import "@/features/reading/blog-post.css";
 
-import { blog } from "@/features/blog/blog";
+import { blog, type Post } from "@/features/blog/blog";
 import type { MarkdownHeading } from "astro";
 import ArticleImageViewer from "@/features/reading/ArticleImageViewer";
+import TableOfContents from "./TableOfContents.astro";
 import type { CoverImage } from "@/features/blog/coverImage";
 
-type Props = CollectionEntry<"blog">["data"] & { headings: MarkdownHeading[]; cover?: CoverImage; oembed: string };
-const { title, description, date, updatedDate, categories, headings, cover, oembed } = Astro.props;
+type Props = CollectionEntry<"blog">["data"] & {
+  headings: MarkdownHeading[];
+  cover?: CoverImage;
+  oembed: string;
+  previous?: Post;
+  next?: Post;
+};
+
+const {
+  title, description, date, updatedDate, categories, headings,
+  cover, oembed, previous, next,
+} = Astro.props;
+const postCategories = blog.categoriesFor(categories);
+const tocHeadings = headings.filter(({ depth, slug }) => slug && (depth === 2 || depth === 3));
+const showToc = tocHeadings.length >= 2;
 ---
 
 <BaseLayout
@@ -26,27 +40,24 @@ const { title, description, date, updatedDate, categories, headings, cover, oemb
   description={description}
   image={cover}
   oembed={oembed}
-  article={{ publishedTime: date, modifiedTime: updatedDate, tags: blog.categoriesFor(categories) }}
+  article={{ publishedTime: date, modifiedTime: updatedDate, tags: postCategories }}
   searchable
   paper
 >
-  <div class="max-w-measure mx-auto">
-    <div class="font-serif mb-4">
-      <h1 class="text-3xl mb-1">{title}</h1>
-      <div class="text-sm text-muted">
+  <div class="max-w-measure mx-auto" data-blog-reading>
+    <header class="font-serif">
+      <h1 class="text-3xl font-bold leading-snug mb-2">{title}</h1>
+      <div class="flex flex-wrap gap-x-3 text-sm text-muted">
         <FormattedDate date={date.toISOString()} />
+        {updatedDate && updatedDate.getTime() !== date.getTime() && (
+          <span>Updated <FormattedDate date={updatedDate.toISOString()} /></span>
+        )}
       </div>
       <div class="text-sm text-muted">
-        {
-          pluralize(
-            "Category",
-            blog.categoriesFor(categories).length,
-            false,
-          )
-        }
+        {pluralize("Category", postCategories.length, false)}
         {": "}
         {
-          blog.categoriesFor(categories).map((category, index) => (
+          postCategories.map((category, index) => (
             <>
               {index > 0 && "/"}
               <a href={`/blog/category/${category}`}>
@@ -58,20 +69,60 @@ const { title, description, date, updatedDate, categories, headings, cover, oemb
           ))
         }
       </div>
+    </header>
+    <hr class="mt-5 mb-6" />
+    {showToc && (
+      <details class="reading-toc mb-6 text-sm text-muted xl:hidden">
+        <summary class="w-fit cursor-pointer rounded-sm hover:text-content">Contents</summary>
+        <div class="mt-2">
+          <TableOfContents headings={tocHeadings} />
+        </div>
+      </details>
+    )}
+    <div class="relative">
+      {showToc && (
+        <aside class="absolute inset-y-0 left-full ml-8 hidden w-56 xl:block">
+          <div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto px-1 pb-1 text-sm text-muted">
+            <p class="mb-2 pl-2 font-medium text-secondary">Contents</p>
+            <TableOfContents headings={tocHeadings} />
+          </div>
+        </aside>
+      )}
+      <article id="post-content" class="reading min-w-0" data-pagefind-body>
+        {
+          cover && (
+            <figure class="article-hero">
+              <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} />
+              {description && <figcaption>{description}</figcaption>}
+            </figure>
+          )
+        }
+        <slot />
+      </article>
     </div>
-    <hr />
-    <article id="post-content" class="reading min-w-0" data-pagefind-body>
-      {
-        cover && (
-          <figure class="article-hero">
-            <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} />
-            {description && <figcaption>{description}</figcaption>}
-          </figure>
-        )
-      }
-      <!-- Main Content -->
-      <slot />
-    </article>
+    <nav aria-label="Post navigation" class="mt-10 border-t border-border pt-5 text-sm">
+      {(previous || next) && (
+        <div class="mb-5 grid gap-4 sm:grid-cols-2">
+          {previous && (
+            <a href={`/blog/${previous.id}`} rel="prev" class="min-w-0 space-y-1 hover:underline underline-offset-4">
+              <span class="block text-muted">Previous post</span>
+              <span class="block wrap-break-word">{previous.data.title}</span>
+            </a>
+          )}
+          {next && (
+            <a href={`/blog/${next.id}`} rel="next" class="min-w-0 space-y-1 hover:underline underline-offset-4 sm:col-start-2 sm:text-right">
+              <span class="block text-muted">Next post</span>
+              <span class="block wrap-break-word">{next.data.title}</span>
+            </a>
+          )}
+        </div>
+      )}
+      <a href="/blog" class="text-muted underline underline-offset-4 hover:text-content">Back to archive</a>
+    </nav>
   </div>
   <ArticleImageViewer articleId="post-content" client:only="react" />
 </BaseLayout>
+
+<script>
+  import "./blog-reading";
+</script>
