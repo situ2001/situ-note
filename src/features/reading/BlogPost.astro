@@ -14,6 +14,7 @@ import "@/features/reading/blog-post.css";
 
 import { blog, type Post } from "@/features/blog/blog";
 import type { MarkdownHeading } from "astro";
+import ArticleImageViewer from "./ArticleImageViewer";
 import TableOfContents from "./TableOfContents.astro";
 import type { CoverImage } from "@/features/blog/coverImage";
 
@@ -88,7 +89,7 @@ const showToc = tocHeadings.length >= 2;
           </div>
         </aside>
       )}
-      <article class="reading min-w-0" data-pagefind-body>
+      <article id="post-content" class="reading min-w-0" data-pagefind-body>
         {
           heroImage && (
             <figure class="article-hero">
@@ -119,13 +120,8 @@ const showToc = tocHeadings.length >= 2;
       )}
       <a href="/blog" class="text-muted underline underline-offset-4 hover:text-content">Back to archive</a>
     </nav>
-    <dialog class="reading-image-preview" aria-label="Image preview">
-      <img alt="" />
-      <form method="dialog">
-        <button type="submit" class="reading-control">Close</button>
-      </form>
-    </dialog>
   </div>
+  <ArticleImageViewer articleId="post-content" client:only="react" />
 </BaseLayout>
 
 <script>

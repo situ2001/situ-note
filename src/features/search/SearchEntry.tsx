@@ -12,7 +12,7 @@ export default function SearchEntry() {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !event.isComposing) {
-        if (document.querySelector("dialog:modal")) return;
+        if (document.querySelector(".image-previewer")) return;
         event.preventDefault();
         if (!event.repeat) setIsOpen((open) => !open);
       }

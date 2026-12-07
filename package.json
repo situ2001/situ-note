@@ -27,6 +27,7 @@
     "@fontsource-variable/noto-serif-sc": "^5.3.1",
     "@fontsource/fira-code": "^5.2.7",
     "@fontsource/maple-mono": "^5.2.6",
+    "@liquid-context/image-previewer": "file:vendor/liquid-context-image-previewer-0.1.0-situ-note.1.tgz",
     "@nanostores/react": "^1.1.0",
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^7.3.4",

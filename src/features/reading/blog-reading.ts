@@ -94,34 +94,6 @@ function addCopyButtons(article: HTMLElement, signal: AbortSignal) {
   }
 }
 
-function addImageZoom(page: HTMLElement, article: HTMLElement, signal: AbortSignal) {
-  const dialog = page.querySelector<HTMLDialogElement>(".reading-image-preview")!;
-  const preview = dialog.querySelector("img")!;
-
-  for (const image of article.querySelectorAll<HTMLImageElement>("img:not(a img, button img)")) {
-    const trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "reading-zoom-trigger";
-    trigger.setAttribute("aria-haspopup", "dialog");
-    if (!image.alt) trigger.setAttribute("aria-label", "Zoom image");
-
-    const visual = image.closest("picture") ?? image;
-    visual.before(trigger);
-    trigger.append(visual);
-
-    trigger.addEventListener("click", () => {
-      preview.src = image.currentSrc || image.src;
-      preview.alt = image.alt;
-      dialog.showModal();
-    }, { signal });
-  }
-
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || event.target === preview) dialog.close();
-  }, { signal });
-  signal.addEventListener("abort", () => dialog.close(), { once: true });
-}
-
 let reading: AbortController | undefined;
 
 document.addEventListener("astro:page-load", () => {
@@ -136,7 +108,6 @@ document.addEventListener("astro:page-load", () => {
   )];
   addHeadingLinks(headings);
   addCopyButtons(article, signal);
-  addImageZoom(page, article, signal);
   observeContents(page, headings, signal);
 });
 

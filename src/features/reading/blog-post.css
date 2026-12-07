@@ -102,6 +102,29 @@ article.reading figcaption {
   overflow-wrap: anywhere;
 }
 
+article.reading img[data-article-image-preview] {
+  cursor: zoom-in;
+}
+
+article.reading img[data-article-image-preview]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+html:has(.image-previewer) {
+  overflow: hidden;
+}
+
+.image-previewer {
+  --image-previewer-backdrop: var(--color-page);
+  --image-previewer-surface: var(--color-panel);
+  --image-previewer-foreground: var(--color-content);
+  --image-previewer-control: var(--color-secondary);
+  --image-previewer-hover: var(--color-surface-strong);
+  --image-previewer-border: var(--color-border);
+  --image-previewer-focus: var(--color-focus);
+}
+
 /* ------------------------------------------------------------------ */
 /* Paper mode prose: print-like serif typography for <article>.        */
 /* Values come from the design tokens in global.css (@theme).          */
@@ -265,48 +288,6 @@ article.reading .reading-code-block > pre {
 .reading-control:hover,
 .reading-control:focus-visible {
   @apply bg-surface-strong text-content;
-}
-
-.reading-zoom-trigger {
-  display: block;
-  max-width: 100%;
-  margin-inline: auto;
-  border-radius: var(--radius-xl);
-  cursor: zoom-in;
-}
-
-html:has(.reading-image-preview[open]) {
-  overflow: hidden;
-}
-
-.reading-image-preview {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  padding: 3rem 1.5rem 1.5rem;
-  background: var(--color-page);
-  cursor: zoom-out;
-}
-
-.reading-image-preview[open] {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-}
-
-.reading-image-preview > img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.reading-image-preview > form {
-  position: absolute;
-  inset-block-start: 1rem;
-  inset-inline-end: 1rem;
 }
 
 @media (max-width: 399px) {

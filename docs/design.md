@@ -27,11 +27,11 @@ Reading uses `text-prose`, its 1.9 line height, `tracking-prose`, and `max-w-mea
 ## Patterns
 
 - **Reading:** blog posts, Insights articles, and changelog share serif prose, narrow measure, underlined links, and themed code, table, and quote surfaces. Prose uses start alignment on narrow screens. Blog posts add a sticky contents rail on wide screens and an inline disclosure on smaller screens, with section links, code copying, and adjacent post links.
-- **Image preview:** readers can enlarge blog post images in a full-screen native dialog above the sticky navigation. In dark mode, `data-dim-in-dark` dims opted-in images in the page. The preview shows their original colors.
+- **Image gallery:** readers can browse, enlarge, and copy blog post images in a full-screen gallery. In dark mode, `data-dim-in-dark` dims opted-in images in the page. The gallery shows their original colors.
 - **Metadata:** use `text-muted` consistently across archive rows, article dates/categories, introductions, placeholders, and footer.
 - **Markers:** section headings, project titles, and friend titles share the highlight color while retaining their own marker geometry.
 - **Cards:** friends have resting borders; projects reveal borders on hover. Both share page/surface and border roles.
-- **Search:** Base UI Dialog owns modal focus, dismissal, and scroll locking. SearchSession retains Pagefind queries/results and pagination. The panel uses shared tokens, fills the mobile viewport, and scrolls its result region. Index initialization failures have an explicit message. The search shortcut is inactive while a native modal is open.
+- **Search:** Base UI Dialog owns modal focus, dismissal, and scroll locking. SearchSession retains Pagefind queries/results and pagination. The panel uses shared tokens, fills the mobile viewport, and scrolls its result region. Index initialization failures have an explicit message. The search shortcut is inactive while the image gallery is open.
 - **Focus and motion:** global focus styling applies on every page; reduced-motion preference removes CSS animations and transitions.
 
 `/colors` remains an experimental color page, with additional shared-role previews. Swatch edits are temporary and resettable; they do not save design changes.
