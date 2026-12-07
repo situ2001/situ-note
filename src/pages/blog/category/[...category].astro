@@ -1,33 +1,30 @@
 ---
-import { type CollectionEntry } from "astro:content";
-
-import { blog } from "@/features/blog/blog";
-
+import { blog, type Post } from "@/features/blog/blog";
 import BaseLayout from "@/features/site/BaseLayout.astro";
-import { BlogListItem } from "@/features/blog/BlogListItem";
+import BlogArchive from "@/features/blog/BlogArchive";
 
 export const getStaticPaths = blog.categoryPaths;
 
 type Props = {
-  posts: CollectionEntry<"blog">[];
+  posts: Post[];
   category: string;
 };
 
 const { posts, category } = Astro.props;
-
-// TODO use the styles of blog list page
+const categoryPostIds = new Set(posts.map((post) => post.id));
+const years = blog.archiveByYear()
+  .map(({ year, posts }) => ({ year, posts: posts.filter((post) => categoryPostIds.has(post.id)) }))
+  .filter(({ posts }) => posts.length > 0);
 ---
 
 <BaseLayout
-  title={`Category ${category}`}
-  description={`Page of category ${category}`}
-  fullWidth
+  title={`${category} posts`}
+  description={`Browse blog posts in ${category}`}
 >
-  <section>
-    <h1 class="text-xl">Category: {category}</h1>
-    <hr class="my-1" />
-    <ul>
-      {posts.map((post) => <BlogListItem id={post.id} title={post.data.title} date={post.data.date.toISOString()} />)}
-    </ul>
-  </section>
+  <nav aria-label="Blog archive" class="mb-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    <a href="/blog" class="text-secondary underline underline-offset-4 hover:text-content">All posts</a>
+    <a href="/blog/category" class="text-secondary underline underline-offset-4 hover:text-content">Categories</a>
+  </nav>
+  <h1 class="heading-with-underline mb-6 text-3xl font-medium">{category}</h1>
+  <BlogArchive years={years} />
 </BaseLayout>

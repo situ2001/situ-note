@@ -1,36 +1,35 @@
 ---
 import ProjectCard from "./ProjectCard";
 import config from "config";
-import type { Project } from "types";
+import { groupBy } from "es-toolkit";
 
-interface Props {
-  /**
-   * if not, only featured projects will be shown
-   */
-  showAll?: boolean;
-  section?: Project["section"];
-}
-
-const projects = config.projects ?? [];
-
-const { showAll = false, section = "featured" } = Astro.props as Props;
-const visibleProjects = projects.filter((project) => {
-  if (showAll) return true;
-  return project.section === section || (!project.section && project.featured && section === "featured");
-});
+const projectsBySection = groupBy(
+  config.projects ?? [],
+  ({ section, featured }) => section ?? (featured ? "featured" : "more"),
+);
+const sections = [
+  { title: "Featured", projects: projectsBySection.featured },
+  { title: "Experiments", projects: projectsBySection.experiment },
+  { title: "More", projects: projectsBySection.more },
+];
 ---
 
-<div class="relative py-2">
-  <div class="flex flex-col md:grid md:grid-cols-2 gap-4">
-    {
-      visibleProjects.map((project) => (
-        <ProjectCard
-          title={project.title}
-          description={project.description}
-          link={project.link}
-          icon={project.icon}
-        />
-      ))
-    }
-  </div>
+<div class="space-y-8">
+  {sections.map(({ title, projects }) => projects?.length ? (
+    <section>
+      <h2 class="heading-with-underline mb-3">{title}</h2>
+      <ul class="grid gap-4 md:grid-cols-2">
+        {projects.map((project) => (
+          <li>
+            <ProjectCard
+              title={project.title}
+              description={project.description}
+              link={project.link}
+              icon={project.icon}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null)}
 </div>

@@ -16,7 +16,11 @@ const Blog = ({
         </h2>
       </header>
       <ul>
-        {posts.map((post) => <BlogListItem id={post.id} title={post.data.title} date={post.data.date.toISOString()} key={post.id} />)}
+        {posts.map((post) => (
+          <li key={post.id}>
+            <BlogListItem id={post.id} title={post.data.title} date={post.data.date.toISOString()} />
+          </li>
+        ))}
       </ul>
     </section>
   );

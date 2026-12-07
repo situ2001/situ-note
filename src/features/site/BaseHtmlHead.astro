@@ -48,6 +48,50 @@ const structuredJSON = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 <!-- Global -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>
+  (() => {
+    const storageKey = "site-theme";
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    let theme = "system";
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored === "light" || stored === "dark") theme = stored;
+    } catch {
+      // A theme can still be chosen when browser storage is unavailable.
+    }
+
+    const applyTheme = () => {
+      document.documentElement.classList.toggle(
+        "dark",
+        theme === "dark" || (theme === "system" && systemTheme.matches),
+      );
+    };
+    const syncThemeControl = () => {
+      const control = document.getElementById("site-theme");
+      if (control) control.value = theme;
+    };
+
+    applyTheme();
+    systemTheme.addEventListener("change", applyTheme);
+    document.addEventListener("DOMContentLoaded", syncThemeControl, { once: true });
+    document.addEventListener("astro:after-swap", () => {
+      applyTheme();
+      syncThemeControl();
+    });
+    document.addEventListener("change", ({ target }) => {
+      if (!(target instanceof HTMLSelectElement) || target.id !== "site-theme") return;
+
+      theme = target.value;
+      applyTheme();
+      try {
+        if (theme === "system") localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey, theme);
+      } catch {
+        // Keep the choice for this visit even without browser storage.
+      }
+    });
+  })();
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <meta name="generator" content={Astro.generator} />
@@ -127,18 +171,5 @@ const structuredJSON = JSON.stringify(structuredData).replace(/</g, "\\u003c");
   gtag('config', 'G-JQ438Q8K4Z');
 </script>
 )}
-
-<script is:inline>
-  document.documentElement.classList.toggle("dark", window.matchMedia("(prefers-color-scheme: dark)").matches);
-</script>
-<script>
-  const preference = window.matchMedia("(prefers-color-scheme: dark)");
-  const applyTheme = () => {
-    document.documentElement.classList.toggle("dark", preference.matches);
-  };
-  preference.addEventListener("change", applyTheme);
-  document.addEventListener("astro:after-swap", applyTheme);
-  applyTheme();
-</script>
 
 <ClientRouter />

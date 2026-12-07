@@ -1,11 +1,8 @@
-import { motion } from 'framer-motion';
 import clsx from "clsx";
 import type { IconType } from 'react-icons/lib';
 import type { ImageMetadata } from 'astro';
 
 import underline from './AnimatedUnderline.module.css';
-import { useMemo } from 'react';
-import useEnvInfo from './useEnvInfo';
 
 type IconSize = 'sm' | 'md' | 'lg';
 
@@ -25,7 +22,7 @@ export default function IconLink(
 ) {
   const { link, icon, name, hideText = false, size = 'md' } = props;
 
-  const Icon = icon as IconType;
+  const Icon = icon;
 
   const sizeClasses = {
     sm: 'h-3 w-3',
@@ -39,34 +36,22 @@ export default function IconLink(
     lg: 'text-lg',
   };
 
-  const { isMobile, isTouch } = useEnvInfo();
-
-  const motionPropsForHeroSectionHint = useMemo(() => {
-    return isMobile || isTouch
-      ? {}
-      : {
-        whileHover: { scale: 1.25, rotate: 5 },
-        whileTap: { scale: 0.9 }
-      }
-  }, [isMobile]);
-
   return (
-    <motion.a
-      {...motionPropsForHeroSectionHint}
+    <a
       className={clsx(
-        "flex max-w-fit items-center gap-1",
+        "flex min-h-11 min-w-11 max-w-fit items-center justify-center gap-1 transition-transform duration-feedback hover:scale-110 active:scale-95",
         !hideText && underline['slide-in']
       )}
+      aria-label={name}
       title={name}
       href={link}
       target="_blank"
+      rel="noopener noreferrer"
     >
-      {
-        (icon as ImageMetadata).src
-          ? (<img className={sizeClasses[size]} src={(icon as ImageMetadata).src} alt={name}></img>)
-          : <Icon className={sizeClasses[size]} />
-      }
-      {!hideText && <p className={textSizeClasses[size]}>{name}</p>}
-    </motion.a>
+      {typeof Icon === "function"
+        ? <Icon className={sizeClasses[size]} aria-hidden="true" />
+        : <img className={sizeClasses[size]} src={Icon.src} alt="" />}
+      {!hideText && <span className={textSizeClasses[size]}>{name}</span>}
+    </a>
   );
 }
