@@ -1,6 +1,5 @@
-onlyBuiltDependencies:
-  - '@carbon/icon-helpers'
-  - '@carbon/icons-react'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - sharp
+allowBuilds:
+  '@carbon/icon-helpers': true
+  '@carbon/icons-react': true
+  esbuild: true
+  sharp: true
