@@ -13,8 +13,9 @@ const post = Astro.props;
 const { Content, headings } = await render(post);
 const sharingImage = await postSharingImage(post);
 const oembed = new URL(`/oembed/${post.id}.json`, Astro.site).href;
+const adjacent = blog.adjacentPosts(post.id);
 ---
 
-<BlogPost {...post.data} headings={headings} sharingImage={sharingImage} oembed={oembed}>
+<BlogPost {...post.data} {...adjacent} headings={headings} sharingImage={sharingImage} oembed={oembed}>
   <Content />
 </BlogPost>
