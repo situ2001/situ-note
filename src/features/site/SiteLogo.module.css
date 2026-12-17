@@ -1,53 +1,72 @@
-.container {
+@property --site-logo-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --site-logo-flip {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.logo {
   width: 2rem;
   height: 2rem;
-  overflow: hidden;
+  transition: --site-logo-angle calc(var(--duration-emphasis) * 1.6) cubic-bezier(0.65, 0, 0.35, 1);
 
-  --centered-val: 1rem;
+  --target-flip: 0deg;
+  --stagger: -60ms;
+  --x-radius: calc(13.5px / 2);
+  --y-radius: calc(7.35px - 0.45px * sin(2 * var(--site-logo-angle)));
 }
 
-.glyph {
-  display: inline-block;
-  width: var(--centered-val);
-  height: var(--centered-val);
-  vertical-align: top;
-  fill: currentColor;
+.logo[data-year="true"],
+a:is(:hover, :focus-visible) > .logo {
+  --site-logo-angle: 90deg;
+  --target-flip: 180deg;
+  --stagger: 60ms;
 }
 
-.si,
-.tu,
-.year-20,
-.year-01 {
-  display: block;
-  height: var(--centered-val);
-  transition: all var(--duration-emphasis) ease;
+.tile {
+  --column: -1;
+  --row: -1;
+  --angle: var(--site-logo-angle);
+  --x: calc(var(--column) * cos(var(--angle)) - var(--row) * sin(var(--angle)));
+  --y: calc(var(--row) * cos(var(--angle)) + var(--column) * sin(var(--angle)));
+  transform: translate(calc(var(--x) * var(--x-radius)), calc(var(--y) * var(--y-radius)));
+
+  --delay: 90ms;
+  --site-logo-flip: var(--target-flip);
+  transition: --site-logo-flip var(--duration-emphasis) ease-in-out var(--delay);
 }
 
-.tu,
-.year-01 {
-  transition-delay: 75ms;
+.tile:nth-child(even) {
+  --column: 1;
 }
 
-.container:hover .si,
-.container:hover .tu,
-.container:hover .year-20,
-.container:hover .year-01 {
-  transform: translateX(-100%);
+.tile:nth-child(n + 3) {
+  --row: 1;
 }
 
-.transform-name-to-year {
-  transform: translateX(-100%);
+.tile:nth-child(3) {
+  --delay: calc(90ms - var(--stagger));
 }
 
-.transform-year-to-name {
-  transform: translateX(0);
+.tile:nth-child(2) {
+  --delay: calc(90ms + var(--stagger));
 }
 
-.container-year {
-  position: absolute;
+.marker {
+  stroke: none;
+  fill: var(--color-highlight);
+  transform: scaleX(sin(var(--site-logo-flip)));
+}
 
-  top: 0;
-  left: 100%;
+.letter {
+  transform: scaleX(max(0, cos(var(--site-logo-flip))));
+}
 
-  width: 100%;
+.digit {
+  transform: scaleX(max(0, -1 * cos(var(--site-logo-flip))));
 }
