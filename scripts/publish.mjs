@@ -6,8 +6,8 @@ $.verbose = true;
 
 // ensure you are using node 22
 const nodeVersion = await $`node --version`;
-if (!nodeVersion.toString().startsWith("v22")) {
-  console.error("Please use node v22");
+if (!nodeVersion.toString().startsWith("v24")) {
+  console.error("Please use node v24");
   process.exit(1);
 }
 
