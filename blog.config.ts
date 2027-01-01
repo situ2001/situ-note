@@ -160,6 +160,7 @@ const config: BlogConfig = {
     { name: "Charles", link: "https://www.charles-cheng.com/" },
     { name: "Zhongye", link: "https://blog.junce.net" },
     { name: "HoHouman", link: "https://blog.houman.top" },
+    { name: "Steven Lynn", link: "https://stv.pm/" },
   ],
 };
 
